@@ -1,0 +1,38 @@
+Algorithme SommeDistincts
+Variables :
+    T1 ← [3,1,7,9]
+    T2 ← [2,4,1,9,3]
+    i, j, somme : entier
+    existe : booléen
+
+Début
+    somme ← 0
+
+    // éléments uniques de T1
+    Pour i de 0 à 3 faire
+        existe ← Faux
+        Pour j de 0 à 4 faire
+            Si T1[i] = T2[j] alors
+                existe ← Vrai
+            FinSi
+        FinPour
+        Si existe = Faux alors
+            somme ← somme + T1[i]
+        FinSi
+    FinPour
+
+    // éléments uniques de T2
+    Pour i de 0 à 4 faire
+        existe ← Faux
+        Pour j de 0 à 3 faire
+            Si T2[i] = T1[j] alors
+                existe ← Vrai
+            FinSi
+        FinPour
+        Si existe = Faux alors
+            somme ← somme + T2[i]
+        FinSi
+    FinPour
+
+    Afficher somme   // Résultat = 13
+Fin
